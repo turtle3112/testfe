@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Layout3</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+    <style>
+        :root {
+            --bg: #FFF9F5;
+            --text: #462B20;
+            --border: #F3EAE5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg);
+            font-family: Inter, sans-serif;
+            color: var(--text);
+        }
+
+        .highlight-section {
+            position: relative;
+            width: 100%;
+            max-width: 1920px;
+            height: auto;
+            min-height: 1214px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 32px;
+            flex-wrap: wrap;
+        }
+
+        .subtitle {
+            font-family: "Instrument Serif", serif;
+            font-style: italic;
+            font-size: 20px;
+            opacity: 0.85;
+            white-space: nowrap;
+        }
+
+        .line {
+            flex: 1;
+            min-width: 100px;
+            max-width: 719px;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .content {
+            position: relative;
+            top: 0;
+            left: 0;
+            transform: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 56px;
+            text-align: center;
+            margin-top: 40px;
+            width: 100%;
+        }
+
+        .service h2 {
+            font-family: "Instrument Serif", serif;
+            font-size: 58px;
+            font-weight: 400;
+            line-height: 61px;
+            margin-bottom: 32px;
+        }
+
+        .tags {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            justify-content: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tags span {
+            font-family: "Instrument Serif", serif;
+            font-size: 20px;
+            opacity: 0.4;
+            white-space: nowrap;
+        }
+
+        .tags .active {
+            opacity: 1;
+        }
+
+        .divider {
+            width: 1px;
+            height: 29px;
+            background: var(--border);
+        }
+
+        .description {
+            max-width: 640px;
+            font-size: 16px;
+            line-height: 25px;
+            opacity: 0.85;
+            padding: 0 20px;
+        }
+
+        .separator {
+            width: 160px;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .img {
+            position: absolute;
+            object-fit: cover;
+            display: block;
+        }
+
+        .img-1 { right: 96px; top: 168px; }
+        .img-2 { left: 113px; top: 210px; }
+        .img-3 { right: 242px; bottom: 247px; }
+        .img-4 { left: 169px; bottom: 205px; }
+
+        @media (max-width: 1024px) {
+            .highlight-section {
+                min-height: auto;
+                padding: 40px 20px;
+            }
+        
+            .service h2 {
+                font-size: 48px;
+                line-height: 52px;
+            }
+            
+            .tags span {
+                font-size: 18px;
+            }
+            
+            .img {
+                max-width: 300px;
+            }
+            
+            .img-1 { right: 40px; top: 120px; }
+            .img-2 { left: 40px; top: 160px; }
+            .img-3 { right: 80px; bottom: 120px; }
+            .img-4 { left: 60px; bottom: 80px; }
+        }
+
+        @media (max-width: 768px) {
+            .highlight-section {
+                min-height: auto;
+                padding: 30px 15px;
+            }
+            
+            .section-header {
+                margin-top: 20px;
+                gap: 8px;
+            }
+            
+            .subtitle {
+                font-size: 18px;
+                order: 1;
+                margin: 10px 0;
+            }
+            
+            .line {
+                width: 100%;
+                max-width: 100%;
+                order: 0;
+            }
+            
+            .line:last-child {
+                order: 2;
+            }
+            
+            .content {
+                gap: 40px;
+                margin-top: 30px;
+            }
+            
+            .service h2 {
+                font-size: 36px;
+                line-height: 40px;
+                margin-bottom: 20px;
+            }
+            
+            .tags {
+                gap: 10px;
+                margin-bottom: 15px;
+            }
+            
+            .tags span {
+                font-size: 16px;
+                white-space: normal;
+                text-align: center;
+            }
+            
+            .divider {
+                display: none;
+            }
+            
+            .description {
+                font-size: 15px;
+                line-height: 22px;
+                padding: 0 10px;
+            }
+            
+            .separator {
+                width: 100px;
+            }
+            
+            .img {
+                display: none !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .service h2 {
+                font-size: 32px;
+                line-height: 36px;
+            }
+            
+            .subtitle {
+                font-size: 16px;
+            }
+            
+            .tags span {
+                font-size: 15px;
+            }
+            
+            .description {
+                font-size: 14px;
+                line-height: 20px;
+            }
+            
+            .content {
+                gap: 30px;
+            }
+        }
+
+    </style>
+
+    <section class="highlight-section">
+        <div class="section-header">
+            <div class="line"></div>
+            <p class="subtitle">Here some highlight in package</p>
+            <div class="line"></div>
+        </div>
+
+        <div class="content">
+
+            <div class="service">
+                <h2>Planing & Design</h2>
+
+                <div class="tags">
+                    <span class="active">Budget planning</span>
+                    <span class="divider"></span>
+                    <span>Bridal Salon Selection</span>
+                    <span class="divider"></span>
+                    <span>Bridesmaid Dres Selection</span>
+                    <span class="divider"></span>
+                    <span>Wedding Cake</span>
+                </div>
+
+                <p class="description">
+                    The Design is the imagination, creativity and inspiration that makes your event unique.
+                    We work closely with you to sleuth out your style and then use that insight to develop
+                    every aesthetic component of your event.
+                </p>
+            </div>
+
+            <div class="separator"></div>
+
+            <div class="service">
+                <h2>Floral & Decor</h2>
+
+                <div class="tags">
+                    <span class="active">Floral</span>
+                    <span class="divider"></span>
+                    <span>Decor selection</span>
+                    <span class="divider"></span>
+                    <span>Hair & makeup</span>
+                    <span class="divider"></span>
+                    <span>Lighting & Sound</span>
+                </div>
+
+                <p class="description">
+                    From maintaining your budget and managing RSVPs to curating the ideal creative team and
+                    negotiating vendor contracts, we're here to labor over logistics so you don't have to.
+                </p>
+            </div>
+
+            <div class="separator"></div>
+
+            <div class="service">
+                <h2>Paperie & Branding</h2>
+
+                <div class="tags">
+                    <span class="active">Invitations</span>
+                    <span class="divider"></span>
+                    <span>Venue selection & management</span>
+                    <span class="divider"></span>
+                    <span>Stationery</span>
+                </div>
+
+                <p class="description">
+                    We'll collaborate to develop an aesthetic that speaks to your soul and stems from your story.
+                    From creating design boards to perfecting every last touchpoint.
+                </p>
+            </div>
+
+        </div>
+
+        <img class="img img-1" src="../assets/img-2.png" alt="">
+        <img class="img img-2" src="../assets/img-1.png" alt="">
+        <img class="img img-3" src="../assets/img-4.png" alt="">
+        <img class="img img-4" src="../assets/img-3.png" alt="">
+
+    </section>
+
+</body>
+</html>
